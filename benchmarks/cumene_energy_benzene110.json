@@ -1,0 +1,105 @@
+{
+  "case_key": "energy",
+  "case_path": "C:\\Program Files\\AspenTech\\Aspen Plus V14.0\\GUI\\Examples\\Energy Analysis\\2.1 Cumene Plant Base Case Model.bkp",
+  "property_method": "SRK",
+  "global_liquid_density_method": "VLMXR03",
+  "global_vapor_eos": "ESSRK",
+  "steam_basis": "STEAMNBS",
+  "run_status": 0,
+  "applied_overrides": [
+    {
+      "path": "\\Data\\Streams\\BENZENE\\Input\\TOTFLOW\\MIXED",
+      "value": 110
+    }
+  ],
+  "stream_names": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "10",
+    "12",
+    "13",
+    "BENZENE",
+    "BFW",
+    "C6RYCLE",
+    "COLDFEED",
+    "COOL-OUT",
+    "CUMENE",
+    "CUMFEED",
+    "DIPB",
+    "FG",
+    "FGTOFUEL",
+    "HEAVYS",
+    "HOTFEED",
+    "PROPENE",
+    "REAC-OUT",
+    "STM",
+    "WARMC3",
+    "WARMFEED"
+  ],
+  "block_types": {
+    "C-1": "FRACT1",
+    "C-2": "FRACT1",
+    "C-3": "FRACT1",
+    "E-1": "HEATER",
+    "E-2": "SIMP-HS",
+    "E-3": "SIMP-HS",
+    "H-1": "FURNACE",
+    "M-1": "TRIANGLE",
+    "M-2": "TRIANGLE",
+    "P-1": "ICON1",
+    "P-2": "ICON1",
+    "P-3": "ICON1",
+    "RT1": "ICON1",
+    "V1": "VALVE3",
+    "WHB": "HEATER"
+  },
+  "selected_streams": [
+    {
+      "stream": "PROPENE",
+      "RES_TEMP": 25.0,
+      "RES_PRES": 12.2365946,
+      "RES_MOLEFLOW": 105.26,
+      "RES_MASSFLOW": 4.44001774,
+      "RES_VFRAC": 0.0,
+      "PPOPSET": "SRK"
+    },
+    {
+      "stream": "C6RYCLE",
+      "RES_TEMP": 97.1268742,
+      "RES_PRES": 1.78450337,
+      "RES_MOLEFLOW": 623.316741,
+      "RES_MASSFLOW": 48.6438686,
+      "RES_VFRAC": 0.0,
+      "PPOPSET": "SRK"
+    },
+    {
+      "stream": "CUMENE",
+      "RES_TEMP": 82.7964778,
+      "RES_PRES": 0.203943243,
+      "RES_MOLEFLOW": 108.897101,
+      "RES_MASSFLOW": 12.6271157,
+      "RES_VFRAC": 0.0,
+      "PPOPSET": "SRK"
+    },
+    {
+      "stream": "HEAVYS",
+      "RES_TEMP": 196.237828,
+      "RES_PRES": 12.3385662,
+      "RES_MOLEFLOW": 733.313813,
+      "RES_MASSFLOW": 61.4132133,
+      "RES_VFRAC": 0.0,
+      "PPOPSET": "SRK"
+    },
+    {
+      "stream": "FGTOFUEL",
+      "RES_TEMP": 14.3121812,
+      "RES_PRES": 1.2,
+      "RES_MOLEFLOW": 5.99930779,
+      "RES_MASSFLOW": 0.263184357,
+      "RES_VFRAC": 1.0,
+      "PPOPSET": "SRK"
+    }
+  ]
+}

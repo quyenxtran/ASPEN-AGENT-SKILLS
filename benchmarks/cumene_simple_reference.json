@@ -1,0 +1,59 @@
+{
+  "case_key": "simple",
+  "case_path": "C:\\Program Files\\AspenTech\\Aspen Plus V14.0\\GUI\\Examples\\Bulk Chemicals\\cumene.bkp",
+  "property_method": "SRK",
+  "global_liquid_density_method": "VLMXR03",
+  "global_vapor_eos": "ESSRK",
+  "steam_basis": "STEAMNBS",
+  "run_status": 0,
+  "stream_names": [
+    "COOL-OUT",
+    "FEED",
+    "PRODUCT",
+    "REAC-OUT",
+    "RECYCLE"
+  ],
+  "block_types": {
+    "COOL": "HEATER",
+    "REACTOR": "ICON1",
+    "SEP": "V-DRUM1"
+  },
+  "selected_streams": [
+    {
+      "stream": "FEED",
+      "RES_TEMP": 220.0,
+      "RES_PRES": 36.0,
+      "RES_MOLEFLOW": 80.0,
+      "RES_MASSFLOW": 4807.7712,
+      "RES_VFRAC": 1.0,
+      "PPOPSET": "SRK"
+    },
+    {
+      "stream": "REAC-OUT",
+      "RES_TEMP": 857.586115,
+      "RES_PRES": 14.6959488,
+      "RES_MOLEFLOW": 44.3503372,
+      "RES_MASSFLOW": 4916.11885,
+      "RES_VFRAC": 1.0,
+      "PPOPSET": "SRK"
+    },
+    {
+      "stream": "RECYCLE",
+      "RES_TEMP": 130.992946,
+      "RES_PRES": 14.6959488,
+      "RES_MOLEFLOW": 2.39794976,
+      "RES_MASSFLOW": 108.347654,
+      "RES_VFRAC": 1.0,
+      "PPOPSET": "SRK"
+    },
+    {
+      "stream": "PRODUCT",
+      "RES_TEMP": 130.992946,
+      "RES_PRES": 14.6959488,
+      "RES_MOLEFLOW": 41.9524729,
+      "RES_MASSFLOW": 4807.77975,
+      "RES_VFRAC": 0.0,
+      "PPOPSET": "SRK"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+# Tests
+
+This repo validates two things:
+
+1. the skill files are structurally usable by an agent runtime
+2. the documented cumene benchmark matches a real local Aspen Plus example
+
+## Commands
+
+Run the skill-doc validation:
+
+```bash
+python scripts/validate_skills.py
+```
+
+Capture the local energy-analysis cumene benchmark:
+
+```bash
+python scripts/cumene_baseline.py --case energy --run --output benchmarks/cumene_energy_reference.json
+```
+
+Capture the local small cumene smoke-test case:
+
+```bash
+python scripts/cumene_baseline.py --case simple --run --output benchmarks/cumene_simple_reference.json
+```
+
+Sensitivity-style perturbation on the real cumene benchmark:
+
+```bash
+python scripts/cumene_baseline.py --case energy --run --set \Data\Streams\BENZENE\Input\TOTFLOW\MIXED=110 --output benchmarks/cumene_energy_benzene110.json
+```
+
+Troubleshooting-style perturbation that intentionally destabilizes the benchmark:
+
+```bash
+python scripts/cumene_baseline.py --case energy --run --set \Data\Streams\PROPENE\Input\TEMP\MIXED=35 --output benchmarks/cumene_energy_propene_temp35.json
+```
+
+## Pass Criteria
+
+- Every `SKILL.md` has YAML frontmatter with `name` and `description`.
+- Every `SKILL.md` has the sections `When To Use`, `Benchmark Basis`, `Workflow`, `Guardrails`, and `Deliverable`.
+- The energy benchmark reports `property_method = SRK`.
+- The energy benchmark opens, runs without Aspen execution errors, and returns `run_status = 0`.
+- The simple benchmark opens, runs without Aspen execution errors, and returns `run_status = 0`.
+
+## Comparison With Real Cumene Process
+
+The comparison target is the local Aspen example:
+
+- `C:\Program Files\AspenTech\Aspen Plus V14.0\GUI\Examples\Energy Analysis\2.1 Cumene Plant Base Case Model.bkp`
+
+Comparison matrix:
+
+| Check | Literature basis | Real local case expectation |
+| --- | --- | --- |
+| Property method | Cumene papers and local Aspen example commonly use cubic EOS workflows | `SRK` |
+| Reactor basis | Vapor-phase benzene alkylation with propylene | Reactor block present in local case as `RT1` |
+| Separation train | Three-column light-out-first train | `C-1`, `C-2`, `C-3` present |
+| Recycle basis | Benzene recycle to reactor feed | `C6RYCLE` stream present |
+| Fuel impurity basis | Fresh propylene feed contains 5% propane in demo guide | Fuel-gas and depropanizer handling present in local case |
+| Dynamic risk basis | Reactor plus three columns plus recycle | Same topology is present, but local case is steady-state and not a complete Dynamics model |
+
+## Recorded Results
+
+After running the scripts in this repo, update or confirm these values:
+
+- `benchmarks/cumene_energy_reference.json`
+  - property method: `SRK`
+  - run status: confirmed `0`
+  - key blocks expected: `C-1`, `C-2`, `C-3`, `RT1`, `H-1`, `WHB`
+  - selected stream snapshot:
+    - `PROPENE`: `RES_TEMP 25.0`, `RES_MOLEFLOW 105.26`
+    - `C6RYCLE`: `RES_MOLEFLOW 566.668201`
+    - `CUMENE`: `RES_MOLEFLOW 99.000268`
+- `benchmarks/cumene_simple_reference.json`
+  - property method: `SRK`
+  - run status: confirmed `0`
+  - key blocks expected: `REACTOR`, `COOL`, `SEP`
+  - selected stream snapshot:
+    - `FEED`: `RES_TEMP 220.0`, `RES_MOLEFLOW 80.0`
+    - `PRODUCT`: `RES_MOLEFLOW 41.9524729`, `RES_VFRAC 0.0`
+- `benchmarks/cumene_energy_benzene110.json`
+  - run status: confirmed `0`
+  - applied override: `\Data\Streams\BENZENE\Input\TOTFLOW\MIXED = 110`
+  - observed effect relative to baseline:
+    - `C6RYCLE` mole flow increased from `566.668201` to `623.316741`
+    - `CUMENE` mole flow increased from `99.000268` to `108.897101`
+    - `HEAVYS` mole flow increased from `666.668472` to `733.313813`
+- `benchmarks/cumene_energy_propene_temp35.json`
+  - run status: confirmed `1`
+  - applied override: `\Data\Streams\PROPENE\Input\TEMP\MIXED = 35`
+  - use this case as a troubleshooting trigger, not as a successful sensitivity point
+
+## Interpretation Rules
+
+- If the local Aspen example differs from a paper on exact numeric targets, keep the skill aligned to the paper's engineering basis and document the mismatch.
+- Do not claim exact literature reproduction unless the property method, feed basis, topology, and target outputs all match and the real case values have been checked.
+- For the dynamic-simulation skill, treat the local case as a topology and terminology benchmark, not proof of full disturbance-response equivalence.
+- The skill tests in this repo currently prove structural validity plus real Aspen execution on the benchmark cases. They do not yet prove a full autonomous agent runtime executed every skill end to end.
