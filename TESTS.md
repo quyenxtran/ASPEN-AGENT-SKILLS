@@ -5,6 +5,7 @@ This repo validates two things:
 1. the skill files are structurally usable by an agent runtime
 2. the documented cumene benchmark matches a real local Aspen Plus example
 3. each proposed skill has at least one executable scenario mapped to the real cumene benchmark
+4. the local process retrieval stack can recover the intended blocks, streams, nodes, and scenario facts
 
 ## Commands
 
@@ -50,6 +51,27 @@ Troubleshooting-style perturbation that intentionally destabilizes the benchmark
 python scripts/cumene_baseline.py --case energy --run --set \Data\Streams\PROPENE\Input\TEMP\MIXED=35 --output benchmarks/cumene_energy_propene_temp35.json
 ```
 
+Build the local hybrid process knowledge base:
+
+```bash
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -e .
+.venv\Scripts\python.exe scripts/build_process_knowledge_base.py
+```
+
+Run a retrieval smoke test:
+
+```bash
+.venv\Scripts\python.exe scripts/query_process_knowledge_base.py --query "Which valve is in the cumene benchmark?" --kind block
+```
+
+Run the retrieval evaluation set:
+
+```bash
+.venv\Scripts\python.exe scripts/evaluate_process_knowledge_base.py
+.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
+```
+
 ## Pass Criteria
 
 - Every `SKILL.md` has YAML frontmatter with `name` and `description`.
@@ -58,6 +80,8 @@ python scripts/cumene_baseline.py --case energy --run --set \Data\Streams\PROPEN
 - The energy benchmark reports `property_method = SRK`.
 - The energy benchmark opens, runs without Aspen execution errors, and returns `run_status = 0`.
 - The simple benchmark opens, runs without Aspen execution errors, and returns `run_status = 0`.
+- The retrieval stack builds `sandbox/process_knowledge.sqlite3`, `sandbox/qdrant/`, `sandbox/observability/traces.jsonl`, and `sandbox/evals/latest_eval.json`.
+- The retrieval evaluation suite reports full pass rate on the curated benchmark set.
 
 ## Comparison With Real Cumene Process
 
@@ -113,6 +137,14 @@ After running the scripts in this repo, update or confirm these values:
   - optimization: best feasible candidate in the tested set is benzene feed `110`
   - distillation: `C-1`, `C-2`, and `C-3` exist and the benchmark product streams remain readable
   - safety/dynamics: topology checks pass, but dynamic equivalence remains explicitly unproven
+- `sandbox/process_knowledge.sqlite3`
+  - exact entities and relations for the benchmark process are persisted locally
+- `sandbox/qdrant/`
+  - semantic index is persisted locally in Qdrant local mode
+- `sandbox/observability/traces.jsonl`
+  - retrieval build, query, and evaluation runs emit JSONL spans
+- `sandbox/evals/latest_eval.json`
+  - retrieval benchmark captures pass/fail per query and overall accuracy
 
 ## Interpretation Rules
 
@@ -120,3 +152,4 @@ After running the scripts in this repo, update or confirm these values:
 - Do not claim exact literature reproduction unless the property method, feed basis, topology, and target outputs all match and the real case values have been checked.
 - For the dynamic-simulation skill, treat the local case as a topology and terminology benchmark, not proof of full disturbance-response equivalence.
 - The skill tests in this repo currently prove structural validity plus real Aspen execution on the benchmark cases. They do not yet prove a full autonomous agent runtime executed every skill end to end.
+- The retrieval tests prove that a local hybrid index can recover named process facts. They do not prove that vector search alone is sufficient to infer full Aspen connectivity.

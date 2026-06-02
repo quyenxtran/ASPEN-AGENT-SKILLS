@@ -41,11 +41,17 @@ The smaller `cumene.bkp` case is also retained because it runs quickly and expos
 - [SKILLS.md](<C:/Users/qtran47/Aspen Simulation Local/ASPEN-SKILLS/SKILLS.md>) indexes the available skills and their process basis.
 - `skills/*/SKILL.md` contains the actual skill instructions.
 - [TESTS.md](<C:/Users/qtran47/Aspen Simulation Local/ASPEN-SKILLS/TESTS.md>) captures validation commands, expected checks, and comparison notes against the real cumene benchmark.
+- [VECTOR_STACK.md](<C:/Users/qtran47/Aspen Simulation Local/ASPEN-SKILLS/VECTOR_STACK.md>) documents the local hybrid retrieval, observability, and evaluation stack.
 - `scripts/cumene_baseline.py` opens a local Aspen case with COM, captures benchmark metadata, and writes JSON.
 - `scripts/cumene_baseline.py` opens a local Aspen case with COM, captures benchmark metadata, writes JSON, and fails cleanly if an Aspen run exceeds the configured timeout.
 - `scripts/validate_skills.py` lints the skill files for required frontmatter and structure.
 - `scripts/run_skill_scenarios.py` executes one benchmark scenario per skill and summarizes pass/fail outcomes.
+- `scripts/build_process_knowledge_base.py` builds a local hybrid knowledge base using SQLite and Qdrant local mode.
+- `scripts/query_process_knowledge_base.py` runs semantic-plus-structured retrieval over the cumene benchmark assets.
+- `scripts/evaluate_process_knowledge_base.py` scores a curated retrieval benchmark and records evaluation history.
 - `benchmarks/` stores generated benchmark captures used in comparisons.
+- `src/aspen_skills/` contains the retrieval stack, deterministic local embeddings, and tracing helpers.
+- `tests/test_process_stack.py` validates the retrieval stack without requiring Aspen COM.
 
 ## How To Use
 
@@ -63,11 +69,13 @@ The smaller `cumene.bkp` case is also retained because it runs quickly and expos
 
 ## Local Validation
 
-The repo includes two validations:
+The repo includes four validations:
 
 - Skill-doc validation: frontmatter, naming, and required sections
 - Real Aspen comparison: open the local cumene case, verify the property package and topology, and capture benchmark values
 - Per-skill scenario validation: execute one real-process scenario per skill and record the outcome
+- Retrieval build validation: rebuild a local process knowledge base from the repo benchmark assets
+- Retrieval benchmark validation: query the knowledge base and check that expected entities are retrieved
 
 Run them with:
 
@@ -77,6 +85,12 @@ python scripts/cumene_baseline.py --case energy --run --output benchmarks/cumene
 python scripts/cumene_baseline.py --case simple --run --output benchmarks/cumene_simple_reference.json
 python scripts/cumene_baseline.py --case energy --run --set \Data\Streams\BENZENE\Input\TOTFLOW\MIXED=110 --output benchmarks/cumene_energy_benzene110.json
 python scripts/run_skill_scenarios.py
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -e .
+.venv\Scripts\python.exe scripts/build_process_knowledge_base.py
+.venv\Scripts\python.exe scripts/query_process_knowledge_base.py --query "Which valve is in the cumene benchmark?" --kind block
+.venv\Scripts\python.exe scripts/evaluate_process_knowledge_base.py
+.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
 ```
 
 ## Current Limits
@@ -84,3 +98,4 @@ python scripts/run_skill_scenarios.py
 - The repo does not bundle Aspen model files. It references local Aspen installation examples.
 - The skills are process-grounded, but not all literature sources expose enough public detail for exact numeric reproduction. Where that happens, the skill keeps the paper's engineering basis and tests against the nearest local executable Aspen example.
 - Dynamic-simulation skills in this repo document the control and deviation workflow, but they do not claim that the local steady-state example is a full drop-in replacement for the paper's Aspen Dynamics model.
+- The retrieval sandbox is intentionally local-first. It uses deterministic hash embeddings for offline repeatability, so semantic quality is bounded by the curated process metadata and not by a domain-specific embedding model.
