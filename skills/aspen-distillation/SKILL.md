@@ -15,6 +15,12 @@ Use this skill when the main problem is inside the cumene separation train: wron
 - Column train from Aspen demo guide: depropanizer, benzene column, cumene column
 - Local block names: `C-1`, `C-2`, `C-3`
 - Thermodynamic basis: `SRK`
+- Locked local separation baseline:
+  - recycle stream `C6RYCLE`
+  - product stream `CUMENE`
+  - heavies stream `HEAVYS`
+  - baseline `CUMENE` product `RES_MOLEFLOW = 99.000268`
+  - baseline `HEAVYS` product `RES_MOLEFLOW = 666.668472`
 
 ## Workflow
 
@@ -43,4 +49,3 @@ Return:
 - evidence from adjacent streams
 - changes tested
 - final product and recycle impact
-

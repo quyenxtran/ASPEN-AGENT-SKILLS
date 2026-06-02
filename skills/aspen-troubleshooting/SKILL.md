@@ -15,6 +15,11 @@ Use this skill when a cumene model fails to run, converges to a suspicious state
 - Thermodynamic basis: `SRK`
 - Process basis: vapor-phase alkylation, depropanizer, benzene recycle column, cumene column
 - Primary literature basis: Luyben 2010
+- Locked diagnosis baseline:
+  - `\Data\Streams\PROPENE\Input\TEMP\MIXED = 25.0`
+  - `\Data\Streams\BENZENE\Input\TOTFLOW\MIXED = 100.0`
+  - `\Data\Streams\C6RYCLE\Output\RES_MOLEFLOW = 566.668201`
+  - `\Data\Streams\CUMENE\Output\RES_MOLEFLOW = 99.000268`
 
 ## Workflow
 
@@ -43,4 +48,3 @@ Return:
 - variables changed
 - final run status
 - whether the model was restored to benchmark-consistent behavior
-

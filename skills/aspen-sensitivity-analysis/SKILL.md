@@ -15,6 +15,14 @@ Use this skill for one-factor or small multi-factor sweeps on cumene operating c
 - Local executable anchor: `2.1 Cumene Plant Base Case Model.bkp`
 - Local thermodynamic basis: `SRK`
 - Key literature variables to respect: benzene/propylene ratio, reactant temperature, reactant pressure, cumene selectivity, propylene conversion
+- Local executable sweep nodes for this repo:
+  - `\Data\Streams\BENZENE\Input\TOTFLOW\MIXED`
+  - `\Data\Streams\PROPENE\Input\TEMP\MIXED`
+  - `\Data\Streams\PROPENE\Input\PRES\MIXED`
+- Locked local baseline for comparison:
+  - benzene total flow `100.0`
+  - propene feed temperature `25.0`
+  - propene feed pressure `12.2365946`
 
 ## Workflow
 
@@ -46,4 +54,3 @@ Return:
 - per-run result table
 - best feasible point by the chosen criterion
 - note on whether the local benchmark is exact-match or basis-match relative to the paper
-

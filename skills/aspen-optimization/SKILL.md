@@ -15,6 +15,12 @@ Use this skill for objective-driven Aspen work such as reducing utility demand, 
 - Local executable anchor: `2.1 Cumene Plant Base Case Model.bkp`
 - Thermodynamic basis: `SRK`
 - Engineering tradeoffs from the paper: reactor size versus temperature, selectivity versus recycle flow, reactor size versus recycle flow, and economics dominated by reactant consumption
+- Locked local optimization baseline:
+  - `\Data\Streams\BENZENE\Input\TOTFLOW\MIXED = 100.0`
+  - `\Data\Streams\PROPENE\Input\TOTFLOW\MIXED = 105.26`
+  - `\Data\Blocks\RT1\Input\NTUBE = 2500`
+  - `\Data\Blocks\RT1\Input\LENGTH = 6.0`
+  - baseline `\Data\Streams\CUMENE\Output\RES_MOLEFLOW = 99.000268`
 
 ## Workflow
 
@@ -44,4 +50,3 @@ Return:
 - best feasible candidate found
 - comparison against baseline
 - note on local-case versus literature-case equivalence
-

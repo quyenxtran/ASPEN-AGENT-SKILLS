@@ -23,6 +23,16 @@ The local Aspen energy-analysis cumene case and its demo guide define the execut
 - Process basis: benzene alkylation with fresh propylene that contains 95 mol% propylene and 5 mol% propane
 - High-level topology: feed-effluent heat exchange, furnace, reactor, depropanizer, benzene recycle column, cumene splitter, recycle benzene loop
 - Key local block names from the benchmark case: `C-1`, `C-2`, `C-3`, `E-1`, `E-2`, `E-3`, `H-1`, `M-1`, `M-2`, `P-1`, `P-2`, `P-3`, `RT1`, `V1`, `WHB`
+- Locked local baseline values used in this repo:
+  - `\Data\Streams\PROPENE\Input\TEMP\MIXED = 25.0`
+  - `\Data\Streams\PROPENE\Input\PRES\MIXED = 12.2365946`
+  - `\Data\Streams\PROPENE\Input\TOTFLOW\MIXED = 105.26`
+  - `\Data\Streams\BENZENE\Input\TEMP\MIXED = 25.0`
+  - `\Data\Streams\BENZENE\Input\PRES\MIXED = 1.03322745`
+  - `\Data\Streams\BENZENE\Input\TOTFLOW\MIXED = 100.0`
+  - `\Data\Blocks\RT1\Input\NTUBE = 2500`
+  - `\Data\Blocks\RT1\Input\LENGTH = 6.0`
+  - `\Data\Blocks\RT1\Input\DIAM = 0.0763`
 
 The smaller `cumene.bkp` case is also retained because it runs quickly and exposes a minimal reactor-separator-recycle structure for smoke testing.
 

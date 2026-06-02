@@ -15,6 +15,11 @@ Use this skill for first contact with a local Aspen case, for smoke tests of an 
 - Thermodynamic basis: `SRK`
 - Process basis: vapor-phase benzene alkylation with benzene recycle and three downstream columns
 - Local engineering clues come from AspenTech's `2. Cumene Plant Demo Guide.pdf`
+- Locked baseline values for this skill:
+  - `\Data\Streams\PROPENE\Input\TEMP\MIXED = 25.0`
+  - `\Data\Streams\PROPENE\Input\TOTFLOW\MIXED = 105.26`
+  - `\Data\Streams\BENZENE\Input\TOTFLOW\MIXED = 100.0`
+  - `\Data\Blocks\RT1\Input\NTUBE = 2500`
 
 ## Workflow
 
@@ -42,4 +47,3 @@ Return a short baseline snapshot with:
 - run status
 - key block names confirmed
 - 2 to 4 key stream or product metrics actually read from the case
-

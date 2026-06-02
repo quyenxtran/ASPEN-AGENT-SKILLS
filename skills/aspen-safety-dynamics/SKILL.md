@@ -15,6 +15,11 @@ Use this skill when the goal is to reason about disturbance propagation, upset r
 - Local process anchor: `2.1 Cumene Plant Base Case Model.bkp`
 - Shared process basis: reactor plus three distillation columns plus recycle stream
 - Literature disturbance classes: feed flowrate variation, coolant flow reduction, reboiler steam disturbance
+- Local steady-state benchmark values to preserve before any upset:
+  - `\Data\Streams\PROPENE\Input\TEMP\MIXED = 25.0`
+  - `\Data\Streams\BENZENE\Input\TOTFLOW\MIXED = 100.0`
+  - `\Data\Streams\C6RYCLE\Output\RES_MOLEFLOW = 566.668201`
+  - `\Data\Streams\FGTOFUEL\Output\RES_MOLEFLOW = 5.91223748`
 
 ## Workflow
 
@@ -45,4 +50,3 @@ Return:
 - risks or vulnerabilities observed
 - what was confirmed from the local case
 - what still requires a true Aspen Dynamics model
-
