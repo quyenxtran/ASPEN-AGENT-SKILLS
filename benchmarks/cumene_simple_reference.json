@@ -6,6 +6,7 @@
   "global_vapor_eos": "ESSRK",
   "steam_basis": "STEAMNBS",
   "run_status": 0,
+  "applied_overrides": [],
   "stream_names": [
     "COOL-OUT",
     "FEED",

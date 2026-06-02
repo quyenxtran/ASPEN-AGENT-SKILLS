@@ -41,6 +41,7 @@ The smaller `cumene.bkp` case is also retained because it runs quickly and expos
 - [SKILLS.md](<C:/Users/qtran47/Aspen Simulation Local/ASPEN-SKILLS/SKILLS.md>) indexes the available skills and their process basis.
 - `skills/*/SKILL.md` contains the actual skill instructions.
 - [TESTS.md](<C:/Users/qtran47/Aspen Simulation Local/ASPEN-SKILLS/TESTS.md>) captures validation commands, expected checks, and comparison notes against the real cumene benchmark.
+- [PAPER_COMPARISON.md](<C:/Users/qtran47/Aspen Simulation Local/ASPEN-SKILLS/PAPER_COMPARISON.md>) compares each skill's current benchmark evidence against the named technical papers.
 - [VECTOR_STACK.md](<C:/Users/qtran47/Aspen Simulation Local/ASPEN-SKILLS/VECTOR_STACK.md>) documents the local hybrid retrieval, observability, and evaluation stack.
 - `scripts/cumene_baseline.py` opens a local Aspen case with COM, captures benchmark metadata, and writes JSON.
 - `scripts/cumene_baseline.py` opens a local Aspen case with COM, captures benchmark metadata, writes JSON, and fails cleanly if an Aspen run exceeds the configured timeout.
