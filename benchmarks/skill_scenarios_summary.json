@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "total": 6,
+    "passed": 6
+  },
+  "results": [
+    {
+      "skill": "aspen-simulation-basics",
+      "passed": true,
+      "checks": {
+        "property_method": "SRK",
+        "run_status": 0,
+        "required_blocks_present": [
+          "C-1",
+          "C-2",
+          "C-3",
+          "H-1",
+          "RT1",
+          "WHB"
+        ]
+      }
+    },
+    {
+      "skill": "aspen-troubleshooting",
+      "passed": true,
+      "checks": {
+        "applied_override": [
+          {
+            "path": "\\Data\\Streams\\PROPENE\\Input\\TEMP\\MIXED",
+            "value": 35
+          }
+        ],
+        "run_status": 1,
+        "expected_failure": true
+      }
+    },
+    {
+      "skill": "aspen-sensitivity-analysis",
+      "passed": true,
+      "checks": {
+        "baseline_cumene_moleflow": 99.000268,
+        "variant_cumene_moleflow": 108.897101,
+        "variant_run_status": 0
+      }
+    },
+    {
+      "skill": "aspen-optimization",
+      "passed": true,
+      "checks": {
+        "objective": "maximize CUMENE RES_MOLEFLOW over benzene feed candidates [100, 105, 110]",
+        "candidates": [
+          {
+            "benzene_feed": 100,
+            "run_status": 0,
+            "cumene_moleflow": 99.000268,
+            "heavys_moleflow": 666.668472
+          },
+          {
+            "benzene_feed": 105,
+            "run_status": 0,
+            "cumene_moleflow": 103.946687,
+            "heavys_moleflow": 699.977687
+          },
+          {
+            "benzene_feed": 110,
+            "run_status": 0,
+            "cumene_moleflow": 108.897101,
+            "heavys_moleflow": 733.313813
+          }
+        ],
+        "best_feasible": {
+          "benzene_feed": 110,
+          "run_status": 0,
+          "cumene_moleflow": 108.897101,
+          "heavys_moleflow": 733.313813
+        }
+      }
+    },
+    {
+      "skill": "aspen-distillation",
+      "passed": true,
+      "checks": {
+        "column_types": {
+          "C-1": "FRACT1",
+          "C-2": "FRACT1",
+          "C-3": "FRACT1"
+        },
+        "cumene_product_moleflow": 99.000268,
+        "heavys_product_moleflow": 666.668472,
+        "fuel_stream_vfrac": 1.0,
+        "run_status": 0
+      }
+    },
+    {
+      "skill": "aspen-safety-dynamics",
+      "passed": true,
+      "checks": {
+        "model_mode": "steady-state benchmark only",
+        "run_status": 0,
+        "has_recycle_stream": true,
+        "has_three_column_train": true,
+        "dynamic_equivalence_proven": false
+      }
+    }
+  ]
+}

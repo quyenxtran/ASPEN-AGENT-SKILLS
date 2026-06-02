@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 from pathlib import Path
 
 import win32com.client as win32
@@ -82,7 +83,15 @@ def stream_snapshot(aspen, stream_name: str) -> dict[str, object]:
     return snapshot
 
 
-def collect(case_key: str, run_case: bool, overrides: list[str]) -> dict[str, object]:
+def wait_for_engine(aspen, timeout_seconds: float) -> None:
+    deadline = time.time() + timeout_seconds
+    while getattr(aspen.Engine, "IsRunning", False):
+        if time.time() >= deadline:
+            raise TimeoutError(f"Aspen run exceeded timeout of {timeout_seconds} seconds")
+        time.sleep(0.25)
+
+
+def collect(case_key: str, run_case: bool, overrides: list[str], timeout_seconds: float) -> dict[str, object]:
     case_path = CASE_PATHS[case_key]
     if not case_path.exists():
         raise FileNotFoundError(case_path)
@@ -100,8 +109,7 @@ def collect(case_key: str, run_case: bool, overrides: list[str]) -> dict[str, ob
 
         if run_case:
             aspen.Engine.Run2()
-            while getattr(aspen.Engine, "IsRunning", False):
-                pass
+            wait_for_engine(aspen, timeout_seconds)
 
         result = {
             "case_key": case_key,
@@ -132,6 +140,12 @@ def main():
     parser.add_argument("--run", action="store_true", help="Run the Aspen case before capturing values.")
     parser.add_argument("--output", help="Optional JSON output path.")
     parser.add_argument(
+        "--timeout-seconds",
+        type=float,
+        default=180.0,
+        help="Maximum time to wait for Aspen to finish a run.",
+    )
+    parser.add_argument(
         "--set",
         action="append",
         default=[],
@@ -139,7 +153,7 @@ def main():
     )
     args = parser.parse_args()
 
-    result = collect(args.case, args.run, args.set)
+    result = collect(args.case, args.run, args.set, args.timeout_seconds)
 
     payload = json.dumps(result, indent=2)
     if args.output:

@@ -4,6 +4,7 @@ This repo validates two things:
 
 1. the skill files are structurally usable by an agent runtime
 2. the documented cumene benchmark matches a real local Aspen Plus example
+3. each proposed skill has at least one executable scenario mapped to the real cumene benchmark
 
 ## Commands
 
@@ -13,10 +14,22 @@ Run the skill-doc validation:
 python scripts/validate_skills.py
 ```
 
+Run the per-skill scenario matrix:
+
+```bash
+python scripts/run_skill_scenarios.py
+```
+
 Capture the local energy-analysis cumene benchmark:
 
 ```bash
 python scripts/cumene_baseline.py --case energy --run --output benchmarks/cumene_energy_reference.json
+```
+
+Use `--timeout-seconds` when you want an explicit Aspen execution ceiling:
+
+```bash
+python scripts/cumene_baseline.py --case simple --run --timeout-seconds 60
 ```
 
 Capture the local small cumene smoke-test case:
@@ -41,6 +54,7 @@ python scripts/cumene_baseline.py --case energy --run --set \Data\Streams\PROPEN
 
 - Every `SKILL.md` has YAML frontmatter with `name` and `description`.
 - Every `SKILL.md` has the sections `When To Use`, `Benchmark Basis`, `Workflow`, `Guardrails`, and `Deliverable`.
+- `benchmarks/skill_scenarios_summary.json` reports 6 of 6 scenario passes.
 - The energy benchmark reports `property_method = SRK`.
 - The energy benchmark opens, runs without Aspen execution errors, and returns `run_status = 0`.
 - The simple benchmark opens, runs without Aspen execution errors, and returns `run_status = 0`.
@@ -92,6 +106,13 @@ After running the scripts in this repo, update or confirm these values:
   - run status: confirmed `1`
   - applied override: `\Data\Streams\PROPENE\Input\TEMP\MIXED = 35`
   - use this case as a troubleshooting trigger, not as a successful sensitivity point
+- `benchmarks/skill_scenarios_summary.json`
+  - basics: benchmark opens, runs, and retains `SRK`
+  - troubleshooting: propene temperature upset triggers nonzero run status
+  - sensitivity: benzene feed increase raises `CUMENE` mole flow
+  - optimization: best feasible candidate in the tested set is benzene feed `110`
+  - distillation: `C-1`, `C-2`, and `C-3` exist and the benchmark product streams remain readable
+  - safety/dynamics: topology checks pass, but dynamic equivalence remains explicitly unproven
 
 ## Interpretation Rules
 

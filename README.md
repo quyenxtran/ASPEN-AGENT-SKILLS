@@ -42,7 +42,9 @@ The smaller `cumene.bkp` case is also retained because it runs quickly and expos
 - `skills/*/SKILL.md` contains the actual skill instructions.
 - [TESTS.md](<C:/Users/qtran47/Aspen Simulation Local/ASPEN-SKILLS/TESTS.md>) captures validation commands, expected checks, and comparison notes against the real cumene benchmark.
 - `scripts/cumene_baseline.py` opens a local Aspen case with COM, captures benchmark metadata, and writes JSON.
+- `scripts/cumene_baseline.py` opens a local Aspen case with COM, captures benchmark metadata, writes JSON, and fails cleanly if an Aspen run exceeds the configured timeout.
 - `scripts/validate_skills.py` lints the skill files for required frontmatter and structure.
+- `scripts/run_skill_scenarios.py` executes one benchmark scenario per skill and summarizes pass/fail outcomes.
 - `benchmarks/` stores generated benchmark captures used in comparisons.
 
 ## How To Use
@@ -65,6 +67,7 @@ The repo includes two validations:
 
 - Skill-doc validation: frontmatter, naming, and required sections
 - Real Aspen comparison: open the local cumene case, verify the property package and topology, and capture benchmark values
+- Per-skill scenario validation: execute one real-process scenario per skill and record the outcome
 
 Run them with:
 
@@ -73,6 +76,7 @@ python scripts/validate_skills.py
 python scripts/cumene_baseline.py --case energy --run --output benchmarks/cumene_energy_reference.json
 python scripts/cumene_baseline.py --case simple --run --output benchmarks/cumene_simple_reference.json
 python scripts/cumene_baseline.py --case energy --run --set \Data\Streams\BENZENE\Input\TOTFLOW\MIXED=110 --output benchmarks/cumene_energy_benzene110.json
+python scripts/run_skill_scenarios.py
 ```
 
 ## Current Limits
