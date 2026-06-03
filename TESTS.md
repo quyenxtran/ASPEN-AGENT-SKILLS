@@ -6,6 +6,7 @@ This repo validates two things:
 2. the documented cumene benchmark matches a real local Aspen Plus example
 3. each proposed skill has at least one executable scenario mapped to the real cumene benchmark
 4. the local process retrieval stack can recover the intended blocks, streams, nodes, and scenario facts
+5. the autoresearch workflow can run a bounded 10-iteration cumene campaign and emit screening economics artifacts
 
 ## Commands
 
@@ -72,6 +73,12 @@ Run the retrieval evaluation set:
 .venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
 ```
 
+Run the autonomous cumene experiment-and-review workflow:
+
+```bash
+.venv\Scripts\python.exe scripts/run_autoresearch_cumene.py --iterations 10 --target-cumene-massflow 100
+```
+
 ## Pass Criteria
 
 - Every `SKILL.md` has YAML frontmatter with `name` and `description`.
@@ -82,6 +89,11 @@ Run the retrieval evaluation set:
 - The simple benchmark opens, runs without Aspen execution errors, and returns `run_status = 0`.
 - The retrieval stack builds `sandbox/process_knowledge.sqlite3`, `sandbox/qdrant/`, `sandbox/observability/traces.jsonl`, and `sandbox/evals/latest_eval.json`.
 - The retrieval evaluation suite reports full pass rate on the curated benchmark set.
+- The autoresearch run writes per-iteration `.bkp` and `.json` files plus:
+  - `autoresearch_summary.json`
+  - `autoresearch_metrics.csv`
+  - `autoresearch_economics.png`
+  - `autoresearch_report.md`
 
 ## Comparison With Real Cumene Process
 
@@ -152,4 +164,5 @@ After running the scripts in this repo, update or confirm these values:
 - Do not claim exact literature reproduction unless the property method, feed basis, topology, and target outputs all match and the real case values have been checked.
 - For the dynamic-simulation skill, treat the local case as a topology and terminology benchmark, not proof of full disturbance-response equivalence.
 - The skill tests in this repo currently prove structural validity plus real Aspen execution on the benchmark cases. They do not yet prove a full autonomous agent runtime executed every skill end to end.
+- The autoresearch test proves the repo can run a bounded closed loop on the cumene benchmark and score it with screening economics. It does not prove that Aspen ACCE or APEA economics were automated.
 - The retrieval tests prove that a local hybrid index can recover named process facts. They do not prove that vector search alone is sufficient to infer full Aspen connectivity.

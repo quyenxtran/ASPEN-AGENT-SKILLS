@@ -18,7 +18,7 @@ CASE_PATHS = {
 }
 
 STREAM_SELECTIONS = {
-    "energy": ["PROPENE", "C6RYCLE", "CUMENE", "HEAVYS", "FGTOFUEL"],
+    "energy": ["BENZENE", "PROPENE", "BFW", "STM", "C6RYCLE", "CUMENE", "HEAVYS", "FGTOFUEL"],
     "simple": ["FEED", "REAC-OUT", "RECYCLE", "PRODUCT"],
 }
 

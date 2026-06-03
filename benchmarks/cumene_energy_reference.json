@@ -52,12 +52,39 @@
   },
   "selected_streams": [
     {
+      "stream": "BENZENE",
+      "RES_TEMP": 25.0,
+      "RES_PRES": 1.03322745,
+      "RES_MOLEFLOW": 100.0,
+      "RES_MASSFLOW": 7.811364,
+      "RES_VFRAC": 0.0,
+      "PPOPSET": "SRK"
+    },
+    {
       "stream": "PROPENE",
       "RES_TEMP": 25.0,
       "RES_PRES": 12.2365946,
       "RES_MOLEFLOW": 105.26,
       "RES_MASSFLOW": 4.44001774,
       "RES_VFRAC": 0.0,
+      "PPOPSET": "SRK"
+    },
+    {
+      "stream": "BFW",
+      "RES_TEMP": 120.0,
+      "RES_PRES": 10.0,
+      "RES_MOLEFLOW": 65.0059058,
+      "RES_MASSFLOW": 1.1710996,
+      "RES_VFRAC": 0.0,
+      "PPOPSET": "SRK"
+    },
+    {
+      "stream": "STM",
+      "RES_TEMP": 399.984357,
+      "RES_PRES": 10.0,
+      "RES_MOLEFLOW": 65.0059058,
+      "RES_MASSFLOW": 1.1710996,
+      "RES_VFRAC": 1.0,
       "PPOPSET": "SRK"
     },
     {

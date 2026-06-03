@@ -47,11 +47,12 @@ The smaller `cumene.bkp` case is also retained because it runs quickly and expos
 - `scripts/cumene_baseline.py` opens a local Aspen case with COM, captures benchmark metadata, writes JSON, and fails cleanly if an Aspen run exceeds the configured timeout.
 - `scripts/validate_skills.py` lints the skill files for required frontmatter and structure.
 - `scripts/run_skill_scenarios.py` executes one benchmark scenario per skill and summarizes pass/fail outcomes.
+- `scripts/run_autoresearch_cumene.py` runs a 10-step experiment-and-review loop against copied cumene cases, writes per-iteration `.bkp` files, computes screening economics, and plots CAPEX, OPEX, NPV, and ROI.
 - `scripts/build_process_knowledge_base.py` builds a local hybrid knowledge base using SQLite and Qdrant local mode.
 - `scripts/query_process_knowledge_base.py` runs semantic-plus-structured retrieval over the cumene benchmark assets.
 - `scripts/evaluate_process_knowledge_base.py` scores a curated retrieval benchmark and records evaluation history.
 - `benchmarks/` stores generated benchmark captures used in comparisons.
-- `src/aspen_skills/` contains the retrieval stack, deterministic local embeddings, and tracing helpers.
+- `src/aspen_skills/` contains the retrieval stack, deterministic local embeddings, screening economics helpers, and tracing helpers.
 - `tests/test_process_stack.py` validates the retrieval stack without requiring Aspen COM.
 
 ## How To Use
@@ -92,7 +93,18 @@ python -m venv .venv
 .venv\Scripts\python.exe scripts/query_process_knowledge_base.py --query "Which valve is in the cumene benchmark?" --kind block
 .venv\Scripts\python.exe scripts/evaluate_process_knowledge_base.py
 .venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py"
+.venv\Scripts\python.exe scripts/run_autoresearch_cumene.py --iterations 10 --target-cumene-massflow 100
 ```
+
+## Autoresearch v1
+
+The repo now includes a guarded autonomous experiment-and-review workflow for the local cumene benchmark:
+
+- skill: `skills/aspen-autoresearch-cumene-v1/SKILL.md`
+- runner: `scripts/run_autoresearch_cumene.py`
+- default workspace: `C:\Users\qtran47\Aspen Simulation Local\Cumene\autoresearch_v1`
+
+The runner uses real Aspen Plus executions for every iteration, but the economics are a screening surrogate built from explicit feed, utility, and throughput-scaled equipment assumptions. Treat the resulting CAPEX, OPEX, NPV, and ROI numbers as planning metrics, not Aspen Economic Evaluation output.
 
 ## Current Limits
 
