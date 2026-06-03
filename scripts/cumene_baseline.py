@@ -91,8 +91,26 @@ def wait_for_engine(aspen, timeout_seconds: float) -> None:
         time.sleep(0.25)
 
 
-def collect(case_key: str, run_case: bool, overrides: list[str], timeout_seconds: float) -> dict[str, object]:
-    case_path = CASE_PATHS[case_key]
+def save_document(aspen, loaded_case_path: Path, save_case_path: Path) -> Path:
+    save_case_path.parent.mkdir(parents=True, exist_ok=True)
+    if save_case_path.resolve() == loaded_case_path.resolve():
+        aspen.Save()
+    else:
+        if save_case_path.exists():
+            save_case_path.unlink()
+        aspen.SaveAs(str(save_case_path))
+    return save_case_path
+
+
+def collect(
+    case_key: str,
+    run_case: bool,
+    overrides: list[str],
+    timeout_seconds: float,
+    case_path: Path | None = None,
+    save_case_path: Path | None = None,
+) -> dict[str, object]:
+    case_path = case_path or CASE_PATHS[case_key]
     if not case_path.exists():
         raise FileNotFoundError(case_path)
 
@@ -128,6 +146,10 @@ def collect(case_key: str, run_case: bool, overrides: list[str], timeout_seconds
                 stream_snapshot(aspen, stream_name) for stream_name in STREAM_SELECTIONS[case_key]
             ],
         }
+
+        if save_case_path is not None:
+            saved_path = save_document(aspen, case_path, save_case_path)
+            result["saved_case_path"] = str(saved_path)
     finally:
         aspen.Close(False)
 
@@ -137,8 +159,10 @@ def collect(case_key: str, run_case: bool, overrides: list[str], timeout_seconds
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--case", choices=sorted(CASE_PATHS), default="energy")
+    parser.add_argument("--case-path", help="Optional path to a specific Aspen archive to load.")
     parser.add_argument("--run", action="store_true", help="Run the Aspen case before capturing values.")
     parser.add_argument("--output", help="Optional JSON output path.")
+    parser.add_argument("--save-case", help="Optional path to save the loaded or modified Aspen case.")
     parser.add_argument(
         "--timeout-seconds",
         type=float,
@@ -153,7 +177,9 @@ def main():
     )
     args = parser.parse_args()
 
-    result = collect(args.case, args.run, args.set, args.timeout_seconds)
+    case_path = Path(args.case_path) if args.case_path else None
+    save_case_path = Path(args.save_case) if args.save_case else None
+    result = collect(args.case, args.run, args.set, args.timeout_seconds, case_path, save_case_path)
 
     payload = json.dumps(result, indent=2)
     if args.output:
