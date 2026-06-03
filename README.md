@@ -1,6 +1,6 @@
-# ASPEN-SKILLS
+# ASPEN-AGENT-SKILLS
 
-`ASPEN-SKILLS` is a repository of agent skills for Aspen Plus and Aspen HYSYS work. The focus is not generic simulator advice. Each skill is grounded in a real process basis, a named literature source, and a runnable local Aspen example so the workflow can be tested against something concrete.
+`ASPEN-AGENT-SKILLS` is a repository of agent skills for Aspen Plus and Aspen HYSYS work. The focus is not generic simulator advice. Each skill is grounded in a real process basis, a named literature source, and a runnable local Aspen example so the workflow can be tested against something concrete.
 
 The first benchmark in this repo is a cumene production train from the local Aspen Plus V14.0 installation:
 
