@@ -1,11 +1,10 @@
 # Skill Index
 
-This repo currently defines seven Aspen process-engineering skills. Each one is tied to a specific cumene-oriented basis, not a generic simulator recipe.
+This repo currently defines six Aspen process-engineering skills. Each one is tied to a specific cumene-oriented basis, not a generic simulator recipe.
 
 | Skill | Primary purpose | Process basis | Main reference | Local executable anchor |
 | --- | --- | --- | --- | --- |
 | `aspen-simulation-basics` | Safe open-run-read-close workflow on a real case | Aspen Plus cumene benchmark, `SRK` | AspenTech `2. Cumene Plant Demo Guide.pdf` | `2.1 Cumene Plant Base Case Model.bkp` |
-| `aspen-autoresearch-cumene-v1` | Closed-loop experiment, review, and screening economics workflow | Cumene benchmark with guarded throughput scaling and revamp heuristics | Local benchmark plus repo screening economics assumptions | `2.1 Cumene Plant Base Case Model.bkp` |
 | `aspen-troubleshooting` | Diagnose convergence, property, recycle, and product issues | Cumene vapor-phase alkylation with recycle and columns | Luyben 2010 plus Aspen demo guide | `2.1 Cumene Plant Base Case Model.bkp` |
 | `aspen-sensitivity-analysis` | Run disciplined variable sweeps with explicit outputs | Cumene alkylation sensitivity on reactor conditions and benzene/propylene ratio | Hazmi 2022 | `2.1 Cumene Plant Base Case Model.bkp` |
 | `aspen-optimization` | Economic and operating tradeoff workflow | Cumene plantwide design and operation tradeoffs | Luyben 2010 | `2.1 Cumene Plant Base Case Model.bkp` |
